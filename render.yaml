@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: krikbuzz-live
+    runtime: node
+    plan: starter
+    region: singapore
+    disk:
+      name: krikbuzz-storage
+      mountPath: /var/data
+      sizeGB: 10
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_PATH
+        value: /var/data/match.db
+      - key: BALL_INTERVAL_MS
+        value: "2600"
+      - key: LLM_URL
+        value: https://api.groq.com/openai/v1/chat/completions
+      - key: LLM_MODEL
+        value: openai/gpt-oss-20b
+      - key: COMMENTARY_INTERVAL_SECONDS
+        value: "1800"

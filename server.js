@@ -314,7 +314,7 @@ server.on("upgrade", (req, socket, head) => {
     replay();
   });
 });
-setInterval(() => deliver(), 2600);
+setInterval(() => deliver(), 50000);
 setInterval(() => {
   for (const ws of hub.clients) {
     if (ws.bufferedAmount > 2000000 || ws.stale) ws.terminate();
