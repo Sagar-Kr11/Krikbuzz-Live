@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Krikbuzz Live • India vs Australia</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="/logo.svg" />
+    <link rel="manifest" href="/manifest.json" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <a class="brand row" href="/"
+          ><img src="/logo.svg" width="46" alt="" />Krikbuzz<span>Live</span></a
+        >
+        <nav class="row">
+          <button data-action="home" class="active">
+            <i class="radio"></i>Match Centre</button
+          ><button data-action="predict">
+            <i class="target"></i>Predictions</button
+          ><button data-action="rank"><i class="trophy"></i>Leaderboard</button>
+        </nav>
+        <button class="register" id="register" data-action="signup">
+          Create account</button
+        ><button
+          class="bell"
+          aria-label="Wicket notifications"
+          data-action="alerts"
+        >
+          <i class="bell"></i></button
+        ><button class="signin" data-action="account">
+          <i class="user-round"></i><span id="account">Sign in</span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="connectionError" role="alert" hidden></div>
+      <section class="hero">
+        <div class="meta row">
+          <b id="connection">Connecting</b> <strong>India vs Australia</strong
+          ><span>•</span>1st T20I<small class="row"
+            ><i class="map-pin"></i>Wankhede Stadium, Mumbai</small
+          >
+        </div>
+        <div id="scores" aria-live="polite">Loading live scores…</div>
+      </section>
+      <div class="columns">
+        <div>
+          <section>
+            <div class="tabs row" id="tabs">
+              <button class="active">Live</button><button>Scorecard</button
+              ><button>Commentary</button><button>Match Info</button>
+            </div>
+            <div id="stats"></div>
+          </section>
+          <section id="feed">
+            <h2 class="row">
+              <i class="activity"></i>Ball-by-ball
+              <small class="badge row"
+                ><i class="sparkles"></i>Live commentary</small
+              >
+            </h2>
+            <div id="balls"></div>
+            <button id="older" data-action="older">Show more deliveries</button>
+          </section>
+        </div>
+        <aside>
+          <section id="prediction">
+            <svg viewBox="0 0 120 80" aria-hidden="true">
+              <path
+                fill="#dfd4ff"
+                d="M15 78V65H30V78M39 78V52H54V78M63 78V43H78V78M87 78V21H102V78"
+              />
+              <path
+                fill="none"
+                stroke="#a083f7"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M8 58L42 34L60 36L97 5M81 6L97 5L96 20"
+              />
+            </svg>
+            <h2 class="row"><i class="target"></i>Predict the over</h2>
+            <div id="question"></div>
+            <div id="options" class="row"></div>
+            <div class="row foot">
+              <span id="points"></span
+              ><button data-action="rank">
+                Leaderboard <i class="chevron-right"></i>
+              </button>
+            </div>
+          </section>
+          <section id="community">
+            <div class="tabs row">
+              <button class="active" data-action="chat">
+                <i class="messages-square"></i>Fan Chat</button
+              ><button data-action="ask">
+                <i class="sparkles"></i>Ask the Match
+              </button>
+            </div>
+            <div id="messages" role="log"></div>
+            <form id="compose" class="row">
+              <input
+                maxlength="300"
+                aria-label="Message"
+                placeholder="Say something…"
+              /><button
+                type="button"
+                data-action="mic"
+                aria-label="Voice question"
+                hidden
+              >
+                <i class="mic"></i></button
+              ><button aria-label="Send">
+                <i class="send-horizontal"></i>
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+      <footer>Krikbuzz Live · Simulated T20 match</footer>
+    </main>
+    <dialog aria-labelledby="modal-title">
+      <button class="close" aria-label="Close" data-action="close">
+        <i class="x"></i>
+      </button>
+      <div id="modal"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
